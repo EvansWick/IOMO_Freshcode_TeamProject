@@ -1,6 +1,6 @@
-import {Formik, Form, Field} from 'formik';
-import {useEffect, useState} from 'react';
-import filterPageSchema from '../../utils/validationSchemas/FilterPageSchema';
+
+
+import FPageForm from '../../components/FilterPageComponents/FPageForm/FPageForm';
 
 import styles from './filterPage.module.sass';
 
@@ -51,98 +51,8 @@ import styles from './filterPage.module.sass';
 // Номер сторінки (для пагінації) при приміненні нового фільтру треба скидати до 1
 
 function FilterPage (props) {
-  const [filterConfig, setFilterConfig] = useState({
-    title: '',
-    yearAfter: 0,
-    yearBefore: 0,
-    country: [],
-    director: '',
-    genres: [],
-    ageRating: '',
-    actors: [],
-  });
-
-  useEffect(() => {
-    setFilterConfig(prevstate => {
-      console.log(prevstate);
-      return {...prevstate, ...props};
-    });
-  }, []);
-
-  const initialFormikState = {
-    // Продумати фільтрацію
-    title: '',
-    yearAfter: 0,
-    yearBefore: 0,
-    country: [],
-    director: '',
-    genres: [],
-    ageRating: '',
-    actors: '',
-  };
-  return (
-    <section className={styles.pageContainer}>
-      <Formik
-        initialValues={initialFormikState}
-        validationSchema={filterPageSchema}
-        onSubmit={() => {}}
-      >
-        <Form className={styles.form}>
-          <label className={styles.formTitleRow}>
-            <span className={styles.formTitle}>Фільтри</span>
-            <button type='reset' className={styles.formResetBtn}>
-              Скинути фільтри
-            </button>
-          </label>
-          <article className={styles.formSettingsContainer}>
-            <div className={styles.formLabelRow}>
-              <label className={styles.formLabel}>
-                <span className={styles.formLabelRowTitle}>
-                  Рік випуску
-                </span>
-                <Field name={'yearAfter'} component={'select'}>
-                  <option value='2022'>2022</option>
-                  <option value='2023'>2023</option>
-                  <option value='2024'>2024</option>
-                  <option value='2025'>2025</option>
-                </Field>
-              </label>
-              <label className={styles.formLabel}>
-                <Field name={'yearBefore'} component={'select'}>
-                  <option value='2022'>2022</option>
-                  <option value='2023'>2023</option>
-                  <option value='2024'>2024</option>
-                  <option value='2025'>2025</option>
-                </Field>
-              </label>
-              <label className={styles.formLabelRow}>
-                <span className={styles.formLabelRowTitle}>
-                  Жанри
-                </span>
-                <Field name={'genres'} component={'select'}>
-                  <option value='none'>Всі</option>
-                  <option value='horror'>хорори</option>
-                  <option value='action'>екшен</option>
-                  <option value='triller'>триллери</option>
-                </Field>
-                <ul className={styles.formLabelRowSelectedItemsList}>
-                  <li className={styles.formLabelRowSelectedItem}>
-                    item1
-                  </li>
-                  <li className={styles.formLabelRowSelectedItem}>
-                    item2
-                  </li>
-                  <li className={styles.formLabelRowSelectedItem}>
-                    item3
-                  </li>
-                </ul>
-              </label>
-            </div>
-          </article>
-        </Form>
-      </Formik>
-    </section>
-  );
+ 
+  return (<FPageForm />)
 }
 
 export default FilterPage;
