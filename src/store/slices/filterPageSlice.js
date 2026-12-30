@@ -76,6 +76,6 @@ const filterPageSlice = createSlice({
   },
 });
 
-const {reduser, actios} = filterPageSlice;
-export const {updateFilters, resetFilters, setPage} = actios;
+const {reduser, actions} = filterPageSlice;
+export const {updateFilters, resetFilters, setPage} = actions;
 export default reduser;

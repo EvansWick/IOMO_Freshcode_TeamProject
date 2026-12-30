@@ -1,12 +1,10 @@
-import React from 'react'
+import React from 'react';
 import {Formik, Form, Field} from 'formik';
 import {useEffect, useState} from 'react';
 import filterPageSchema from '../../../utils/validationSchemas/FilterPageSchema';
 
-import styles from './FPageForm.module.sass'
-
-
-
+import styles from './FPageForm.module.sass';
+import FFilterItem from '../FFilterItem/FFilterItem';
 
 //// ПОШУКОВЕ ПОЛЕ
 // Пошук відбувається лише за натискання enter або кнопки введення
@@ -54,8 +52,8 @@ import styles from './FPageForm.module.sass'
 ///////////////
 // Номер сторінки (для пагінації) при приміненні нового фільтру треба скидати до 1
 
-function FPageForm(props) {
-   const [filterConfig, setFilterConfig] = useState({
+function FPageForm (props) {
+  const [filterConfig, setFilterConfig] = useState({
     title: '',
     yearAfter: 0,
     yearBefore: 0,
@@ -132,20 +130,7 @@ function FPageForm(props) {
                 <li className={styles.formLabelRowSelectedItem}>item3</li>
               </ul>
             </label>
-            <label className={styles.formLabelRow}>
-              <span className={styles.formLabelRowTitle}>Країна випуску</span>
-              <Field name={'country'} component={'select'}>
-                <option value='none'>Всі</option>
-                <option value='usa'>США</option>
-                <option value='ukraine'>Україна</option>
-                <option value='britan'>Британія</option>
-              </Field>
-              <ul className={styles.formLabelRowSelectedItemsList}>
-                <li className={styles.formLabelRowSelectedItem}>item1</li>
-                <li className={styles.formLabelRowSelectedItem}>item2</li>
-                <li className={styles.formLabelRowSelectedItem}>item3</li>
-              </ul>
-            </label>
+            <FFilterItem itemName={'country'}/>
             <label className={styles.formLabelRow}>
               <span className={styles.formLabelRowTitle}>Віковий рейтинг</span>
               <Field name={'ageRating'} component={'select'}>
@@ -190,4 +175,4 @@ function FPageForm(props) {
   );
 }
 
-export default FPageForm
+export default FPageForm;
