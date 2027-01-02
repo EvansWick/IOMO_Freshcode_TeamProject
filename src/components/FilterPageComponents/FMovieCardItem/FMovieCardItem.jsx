@@ -2,20 +2,20 @@ import React from 'react';
 
 import styles from './FMovieCardItem.module.sass';
 
-function FMovieCardItem (props) {
+function FMovieCardItem ({movie:{actors, ageRaiting, country, title, year, genres}}) {
   return (
     <article className={styles.cardContainer}>
       <div className='imgContainer'>
         <img src='#' alt='#' />
       </div>
       <ul className='charactiristicsContainer'>
-        <li className={styles.title}>movie name</li>
+        <li className={styles.title}>{title}</li>
         <li>
-          2014 <span className={styles.ageRaiting}>16+</span>
+          {year} <span className={styles.ageRaiting}>{ageRaiting}</span>
         </li>
-        <li>Comedy</li>
-        <li>USA</li>
-        <li>Bred Pit</li>
+        <li>{genres.join(', ')}</li>
+        <li>{country}</li>
+        <li>{actors.join(', ')}</li>
       </ul>
     </article>
   );
