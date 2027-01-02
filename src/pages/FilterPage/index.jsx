@@ -8,6 +8,8 @@ import {
   setPage,
 } from '../../store/slices/filterPageSlice';
 
+import data from '../../jsonServer/data/movies.json'
+
 
 // Сторінка фільтрації складається з 3 секцій:
 // Пошук_Назви, Форма_фільтрації, Сітка_відображення_фільмів + пагінація
@@ -15,9 +17,10 @@ import {
 //об'єкта, за яким формується запит на сервер через чанку. Отриманий результат, 
 //відображається в сітці фільмів.
 
-
+const {movies} = data
 
 function FilterPage (props) {
+  console.log(movies);
   return (
     <article className={styles.pageContainer}>
       <section className={styles.serchSection}>
